@@ -1,0 +1,20 @@
+# Nix
+result
+result-*
+
+# Haskell
+dist-newstyle/
+*.hi
+*.o
+
+# Rust
+target/
+
+# LLM investigation notes (local only)
+.llm/
+
+# Lean build artifacts
+lean/.lake/
+
+# Editor / OS
+.DS_Store
