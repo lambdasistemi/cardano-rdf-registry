@@ -58,8 +58,8 @@ flowchart LR
   queue -->|"Update (commit)"| owner["owner<br/>(maintainer)"]
   queue -->|"Reject"| owner
   req -->|"Retract un-accepted"| queue
-  owner -->|"new root"| graph["committed graph<br/>(state UTxO root)"]
-  graph -->|"read + verify (inclusion/exclusion)"| world["the world<br/>(readers)"]
+  owner -->|"new root"| committed["committed graph<br/>(state UTxO root)"]
+  committed -->|"read + verify (inclusion/exclusion)"| world["the world<br/>(readers)"]
 ```
 
 - **requesters** = contributors who *propose* triples — permissionless,

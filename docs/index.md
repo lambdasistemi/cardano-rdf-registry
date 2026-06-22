@@ -31,18 +31,18 @@ mathematics any client can re-check.
 
 ```mermaid
 flowchart TB
-  name["human name<br/>(\"Elaborate\")"]
+  name["human name<br/>(Elaborate)"]
   cage["cage id<br/>(thread token = policyId + assetName)"]
   shashes["script hashes<br/>state (direct) + request (apply params)"]
   cid["ipfs://CID<br/>(content-addressed pointer)"]
   bp["verified blueprint<br/>(recompute hash == H)"]
-  graph["RDF graph<br/>(triples, decoded via schemas)"]
+  rdfgraph["RDF graph<br/>(triples, decoded via schemas)"]
 
   name -->|"owner-signed claim (TRUSTED link)"| cage
   cage -->|derive| shashes
   shashes -->|pointer record| cid
   cid -->|"math: hash matches"| bp
-  bp -->|"typed decode"| graph
+  bp -->|"typed decode"| rdfgraph
 ```
 
 The single trusted link is the owner-signed claim. The *meaning* of a
