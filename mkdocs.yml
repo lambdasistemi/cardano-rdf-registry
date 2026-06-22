@@ -1,0 +1,60 @@
+site_name: cardano-rdf-registry
+site_url: https://lambdasistemi.github.io/cardano-rdf-registry/
+site_description: >-
+  Trustless registry for RDF books rooted on MPFS — owner-bound naming
+  and content-addressed asset distribution, verified offline.
+repo_url: https://github.com/lambdasistemi/cardano-rdf-registry
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - footnotes
+  - def_list
+  - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - Architecture: architecture/overview.md
+  - Design:
+      - Trust model: design/trust-model.md
+      - Book naming (v1): design/book-naming.md
+      - Blueprint distribution: design/blueprint-distribution.md
+      - RDF graph store: design/rdf-graph-store.md
+  - Roadmap: roadmap.md
